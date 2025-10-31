@@ -41,23 +41,22 @@ function App() {
   const [history, setHistory] = useState([]);
   const [showHistory, setShowHistory] = useState(false); // NEW: controls visibility
 
-  // Handle button click
+  
   const handleClick = (value) => {
     setInput(input + value);
   };
 
-  // Clear all inputs
+  
   const handleClear = () => {
     setInput("");
     setResult("");
   };
 
-  // Delete last character
+ 
   const handleBackspace = () => {
     setInput(input.slice(0, -1));
   };
 
-  // Evaluate expression
   const handleCalculate = () => {
     try {
       const res = eval(input).toString();
@@ -68,12 +67,11 @@ function App() {
     }
   };
 
-  // Clear history
+  
   const handleClearHistory = () => {
     setHistory([]);
   };
 
-  // Toggle history panel visibility
   const toggleHistory = () => {
     setShowHistory(!showHistory);
   };
@@ -114,13 +112,12 @@ function App() {
           </button>
         </div>
 
-        {/* Toggle button */}
+       
         <button className="toggle-history" onClick={toggleHistory}>
           {showHistory ? "Hide History" : "Show History"}
         </button>
       </div>
 
-      {/* History Panel (conditionally shown) */}
       {showHistory && (
         <div className="history-panel">
           <div className="history-header">
